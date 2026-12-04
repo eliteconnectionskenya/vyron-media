@@ -6,7 +6,7 @@
   <meta name="description" content="VYRON MEDIA brings you global perspectives and African insight across world affairs, business, technology, science and culture.">
   <meta name="theme-color" content="#101820">
   <title>VYRON MEDIA — The world moves. We keep you informed.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="/styles.css">\n  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -64,7 +64,7 @@
         <a class="department" id="africa" href="#latest"><span class="number">06 / AFRICA</span><div><h3>Africa</h3><p>News, business and ideas from across the African continent.</p></div></a>
       </div>
     </section>
-    <section class="promise">
+    <section class="section" id="latest-stories">\n      <div class="section-head"><div><div class="eyebrow">The latest</div><h2>Stories worth your attention.</h2></div><p>Reporting and perspective from across the world.</p></div>\n      <div class="stories" data-latest-stories><div class="empty">Loading the latest stories…</div></div>\n    </section>\n    <section class="promise">
       <div><div class="eyebrow">Our editorial promise</div><h2>More than headlines.<br>Context that counts.</h2></div>
       <p>VYRON MEDIA is being built for curious readers everywhere. Our aim is to make complex developments easier to understand, connect local stories to global trends, and value accuracy over noise. We believe good information should help people see the bigger picture.</p>
     </section>
@@ -74,6 +74,6 @@
     <div class="footlinks"><a href="#departments">Coverage</a><a href="mailto:hello@vyronmedia.com">Contact</a></div>
     <p>© <span id="year"></span> VYRON MEDIA. All rights reserved.</p>
   </footer>
-  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+  <script src="/script.js" defer></script>
 </body>
 </html>
