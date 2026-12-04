@@ -1,0 +1,11 @@
+name = "vyron-media-discovery"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vyron-media-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[triggers]
+crons = ["0 */4 * * *"]
