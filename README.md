@@ -22,7 +22,7 @@ World, Business, Technology, Science, Culture and Africa.
 6. Deploy. Test `/api/health` and `/api/articles`.
 
 ## Scheduled discovery worker
-The file `worker.js` is a separate Cloudflare Worker entry point. Create a Worker from this repository (or deploy this file as its entry point), bind the same D1 database as **DB**, configure the Cron Trigger in the dashboard, and set the allowed feed list in `FEED_URLS` (comma-separated RSS/Atom feed URLs). The worker only stores candidate items as **drafts**; it does not automatically publish unverified claims.
+The file `discovery-worker/worker.js` is a separate Cloudflare Worker entry point. Its isolated configuration is `discovery-worker/wrangler.toml`. Create a Worker using the `discovery-worker` directory as its working directory (or deploy `discovery-worker/worker.js` with its adjacent Wrangler config). Replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` in that config with your actual D1 database ID, then deploy. The Cron Trigger is configured for every four hours. You can set `FEED_URLS` as a Worker variable (comma-separated RSS/Atom feed URLs). The worker only stores candidate items as **drafts**; it does not automatically publish unverified claims.
 
 ## Admin API
 POST `/api/admin/articles` with header `Authorization: Bearer YOUR_ADMIN_TOKEN` and JSON body containing `title`, `slug`, `category`, `excerpt`, `body`, `status` (draft or published), and optional `source_url`. Use published only after editorial checks. Never expose ADMIN_TOKEN in browser JavaScript.
