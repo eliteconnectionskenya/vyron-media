@@ -5,7 +5,7 @@ compatibility_date = "2026-12-04"
 [[d1_databases]]
 binding = "DB"
 database_name = "vyron-media-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "1aaebe03-3977-4c4b-908b-9b4f250404b6"
 
 [triggers]
 crons = ["0 */4 * * *"]
