@@ -8,26 +8,26 @@ const AI_MODEL = "@cf/meta/llama-3.2-3b-instruct";
 const MAX_DRAFTS_PER_RUN = 2;
 
 function decode(value) {
-  return value.replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
 }
 function tagValue(xml, tag) {
-  const m = xml.match(new RegExp("<" + tag + "(?:\\\\s[^>]*)?>([\\\\s\\S]*?)<\\\\/" + tag + ">", "i"));
+  const m = xml.match(new RegExp("<" + tag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + tag + ">", "i"));
   return m ? decode(m[1]) : "";
 }
 function parseItems(xml) {
-  const chunks = [...xml.matchAll(/<(item|entry)(?:\\s[^>]*)?>([\\s\\S]*?)<\\/\\1>/gi)].map(m => m[2]);
+  const chunks = [...xml.matchAll(/<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi)].map(m => m[2]);
   return chunks.slice(0, 30).map(chunk => {
     const title = tagValue(chunk, "title");
-    const href = chunk.match(/<link[^>]*href=["']([^"']+)["'][^>]*\\/?>/i);
+    const href = chunk.match(/<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i);
     const link = href ? href[1] : tagValue(chunk, "link") || tagValue(chunk, "guid");
     const summary = tagValue(chunk, "description") || tagValue(chunk, "summary") || tagValue(chunk, "content");
     return { title, link, summary };
-  }).filter(item => item.title && /^https?:\\/\\//i.test(item.link));
+  }).filter(item => item.title && /^https?:\/\//i.test(item.link));
 }
 function slugify(value) {
-  return value.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
+  return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 75) || "story";
 }
 function categoryFor(text) {
