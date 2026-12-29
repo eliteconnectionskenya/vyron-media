@@ -5,7 +5,7 @@ const DEFAULT_FEEDS = [
 ];
 
 const AI_MODEL = "@cf/meta/llama-3.2-3b-instruct";
-const MAX_DRAFTS_PER_RUN = 2;
+const MAX_DRAFTS_PER_RUN = 5;
 
 function decode(value) {
   return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
